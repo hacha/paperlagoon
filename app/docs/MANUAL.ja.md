@@ -1,6 +1,6 @@
 # PaperLagoon
 
-[English](https://github.com/hacha/paperlagoon/blob/main/app/docs/MANUAL.md)
+[English](MANUAL.md)
 
 PaperLagoon は、M-VAVE FM-1 のための、自動生成の環境音楽ファームウェアです。音楽はひとりで鳴ります。あなたは弾かずに、部屋の明かりを変えるように、
 外から舵を取ります。FM の声がテープエコーとプレートを通り、フレーズの生成器がそれを奏で、その傾きは、

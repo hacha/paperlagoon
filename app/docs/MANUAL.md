@@ -1,6 +1,6 @@
 # PaperLagoon
 
-[日本語](https://github.com/hacha/paperlagoon/blob/main/app/docs/MANUAL.ja.md)
+[日本語](MANUAL.ja.md)
 
 PaperLagoon is a generative environmental-music firmware for the M-VAVE FM-1. It plays by itself. You don't play it; you
 steer it from outside, the way you might change the light in a room. FM voices go through a tape echo and a plate
