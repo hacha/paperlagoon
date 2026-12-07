@@ -14,7 +14,7 @@
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],
-    "features": ["usb-audio-in", "screen-reader"]
+    "features": ["usb-audio-in", "screen-reader", "screen-mirror"]
   },
   "credits": "Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). Started from fm1-base's template by Charles Vestal; the voices' core, the plate and the tape echo come from his AMB-1 (MPL-2.0)."
 }

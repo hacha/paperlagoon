@@ -21,8 +21,9 @@ reverb, and a generator of phrases plays them, leaning on a hidden state that yo
 7. The edges
 8. Saving
 9. USB audio
-10. Troubleshooting
-11. Licence
+10. The screen on a computer
+11. Troubleshooting
+12. Licence
 
 ---
 
@@ -349,7 +350,20 @@ recorder.
 
 ---
 
-## 10. Troubleshooting
+## 10. The screen on a computer
+
+To show the FM-1 to others, such as in a demo, put its screen on a computer. Connect the FM-1 by USB, open the mirror
+page in Chrome or Edge (Safari can't be used) and press Connect. The browser asks once to allow MIDI, so allow it. The
+FM-1's screen and panel then show live on the computer: the buttons and keys light up as they do on the FM-1.
+
+The music plays as usual. The screen is sent after the music, so when the screen is very busy, the picture can lag a
+moment behind. Refresh on the page asks for the whole screen again. Save PNG saves the screen as a picture.
+
+From the source, run `./mirror.sh` in the firmware's folder to open the same page. Press Ctrl-C there to end it.
+
+---
+
+## 11. Troubleshooting
 
 If you hear nothing, check the Level on the global page, that PLAY is lit, and the Sleep time: it may have rested.
 The music also keeps long silences, so wait a little.
@@ -362,7 +376,7 @@ start after an install, it starts in a safe mode after two failed starts, and th
 
 ---
 
-## 11. Licence
+## 12. Licence
 
 PaperLagoon is GPL-3.0-only. It is built on fm1-base (MPL-2.0) and felucca-bsp, which come from Felucca by Leo
 Kuroshita, Hügelton Instruments. The plate and the echo come from AMB-1 (MPL-2.0). The source is at

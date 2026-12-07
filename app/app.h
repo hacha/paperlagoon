@@ -13,6 +13,8 @@
 void app_splash(void);
 #define APP_PALETTE 2u                   /* gfx.c PALETTES: cyan */
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms at 44.1 kHz */
+#define MR_SEGW 240u                     /* the screen mirror: each row seen changed or not as a whole (960 B of the
+                                          * pool, 7.5 KB at the default 30: the pool's spare kept; a calm screen) */
 
 /* the store: the settings, and the panel calibration (the platform's) */
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_NOBJ };
