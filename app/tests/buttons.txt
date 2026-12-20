@@ -13,7 +13,7 @@ shot env.png
 tap LFO
 wait 30
 expect page 7
-turn K4 10
+turn K4 20
 wait 30
 expect param19 70
 wait 1000
@@ -33,7 +33,7 @@ expect arp 0
 tap ARP
 wait 30
 expect page 8
-turn K1 25
+turn K1 50
 wait 30
 expect param28 50
 expect arp 1
@@ -41,20 +41,20 @@ wait 20000
 expect arpbeats >10
 expect pulsehits 0
 shot chords.png
-turn K1 -25
+turn K1 -50
 tap ARP
 wait 30
 expect page 9
 expect arp 0
-turn K1 25
+turn K1 50
 wait 30
 expect arp 2
 wait 20000
 expect pulsehits >20
 shot pulse.png
-turn K2 25
-turn K3 -15
-turn K4 25
+turn K2 50
+turn K3 -30
+turn K4 50
 wait 30
 expect param33 100
 expect param34 0
@@ -64,10 +64,10 @@ expect pulsehits >40
 tap ARP
 wait 30
 expect page 8
-turn K1 -25
+turn K1 -50
 tap ARP
 wait 30
-turn K1 -25
+turn K1 -50
 wait 30
 expect arp 0
 tap HOME
@@ -108,12 +108,12 @@ tap SEQ
 wait 1500
 shot taken.png
 tap HOME
-# SEL: the lagoon's knobs from any page, finer on the lagoon
+# SEL: the lagoon's knobs from any page, never quicker than a click on the lagoon
 tap FX
 wait 30
 press SEL
 wait 30
-turn K1 2
+turn K1 4
 wait 30
 shot sel.png
 release SEL
@@ -126,9 +126,9 @@ turn K1 -1
 release SEL
 wait 30
 expect param0 48
-# the sleep timer: two minutes (one detent) after it is set, it rests
+# the sleep timer: two minutes (two clicks) after it is set, it rests
 tap GLO
-turn K4 1
+turn K4 2
 wait 30
 expect param23 2
 wait 1000

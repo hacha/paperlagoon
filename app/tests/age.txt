@@ -9,10 +9,10 @@ tap FX
 wait 30
 expect page 5
 expect param24 15
-turn K1 43
-turn K2 45
-turn K3 48
-turn K4 45
+turn K1 86
+turn K2 90
+turn K3 96
+turn K4 90
 wait 30
 expect param24 100
 expect param25 100

@@ -22,7 +22,8 @@
  *  12 global (GLO)           K1..K4 Tune, Level, Lights (the buttons' glow), Sleep (minutes: then it rests)
  * OCT- / OCT+: the music's register. REC held: the keys play, and the
  * phrase is taken in when it is let go (OCT- / OCT+ then move the keys' octave). SEL held: the knobs are the
- * lagoon's four on any page (on the lagoon, in finer steps); the strip shows it.
+ * lagoon's four on any page (on the lagoon, one a click however quick); the strip shows it. A knob on a wide range
+ * moves one a click, and further a click when turned on quickly (knob_speed).
  * PRESETS: the kit (a set of three voices; the edits are kept per kit). ALGORITHM: the world (a place that exists
  * nowhere: it leans how the music goes, never the knobs; reached by a crossing: the header says CROSSING). PLAY: play or rest. SAVE: keep it all.
  * The keys play no notes: a press offers something to the hidden state (lagoon.h), which the music shows later and
@@ -301,6 +302,9 @@ static struct {
     uint32_t msg_until;
     uint32_t keys, btn;
     uint32_t turned_at[4];                       /* each knob's last turn (the strip lights it) */
+    uint32_t knob_at[4];                         /* each knob's last click (knob_speed) */
+    uint8_t knob_run[4];                         /* the clicks in its quick run */
+    int8_t knob_dir[4];                          /* the run's way */
     uint32_t last_draw;
     uint32_t hb_at[2];                           /* EDIT, SEQ went down (0: up) */
     uint32_t audition_at;                        /* a voice was edited: let it sound then (0: none) */
@@ -414,10 +418,30 @@ static void par_text(int p, int v, char *t)       /* a parameter's value as the 
         int_text(v, t);
 }
 
-static void param_step(int p, int knob, int32_t d)
+/* a knob's step on a wide range (0..100): one a click, and so are the first three of a quick turn (clicks under 60 ms
+ * apart, one way), so a small correction lands where it is meant to; turned on quickly, two a click (under 45 ms
+ * apart), four (under 20), so 0..100 is a quick turn's sweep */
+static int knob_speed(int k, int32_t d)
+{
+    uint32_t now = plat_ms(), a = (uint32_t)(d < 0 ? -d : d), dt = (now - ui.knob_at[k]) / a;   /* (a click's) */
+    int8_t dir = (int8_t)(d < 0 ? -1 : 1);
+    ui.knob_at[k] = now;
+    if (dt < 60u && dir == ui.knob_dir[k])
+        ui.knob_run[k] = (uint8_t)(ui.knob_run[k] + a > 255u ? 255u : ui.knob_run[k] + a);
+    else
+        ui.knob_run[k] = (uint8_t)(a > 255u ? 255u : a);
+    ui.knob_dir[k] = dir;
+#ifdef PLAT_HOST
+    if (plat_host_exact)                         /* (a script's spin: one a click) */
+        return 1;
+#endif
+    return ui.knob_run[k] < 4u ? 1 : dt < 20u ? 4 : dt < 45u ? 2 : 1;
+}
+
+static void param_step(int p, int knob, int32_t d, int speed)
 {
     const en_param_t *pi = en_param_info(p);
-    int step = pi->hi - pi->lo <= 30 || (ui.shift && ui.page == PG_LAGOON) ? 1 : 2;   /* small ranges, SEL: fine */
+    int step = pi->hi - pi->lo <= 30 || (ui.shift && ui.page == PG_LAGOON) ? 1 : speed;   /* small ranges, SEL: fine */
     int32_t v = clamp(set.par[p] + step * d, pi->lo, pi->hi);
     char t[12];
     ui.turned_at[knob] = plat_ms();
@@ -432,10 +456,10 @@ static void param_step(int p, int knob, int32_t d)
     app_say(pi->name, t);
 }
 
-static void tone_step(int role, int f, int32_t d)
+static void tone_step(int role, int f, int32_t d, int speed)
 {
     int8_t *v = &set.tone[set.kit][role][f];
-    int32_t n = clamp(*v + (f == T_COLOR ? d : 2 * d), 0, en_tone_hi(f));
+    int32_t n = clamp(*v + (f == T_COLOR ? d : speed * d), 0, en_tone_hi(f));   /* (Color: a ratio a click) */
     char t[16];
     ui.turned_at[f] = plat_ms();
     if (n == *v)
@@ -627,12 +651,13 @@ static void input(void)
         world_step(e);
     for (k = 0; k < 4; k++)
         if ((e = plat_enc((int)(EN_K1 + k))) != 0) {
+            int sp = knob_speed((int)k, e);
             if (ui.shift)                        /* SEL: the lagoon's four, from anywhere */
-                param_step(P_DENSITY + (int)k, (int)k, e);
+                param_step(P_DENSITY + (int)k, (int)k, e, sp);
             else if (PG_VOICE(ui.page))
-                tone_step(PG_ROLE(ui.page), (int)k, e);
+                tone_step(PG_ROLE(ui.page), (int)k, e, sp);
             else
-                param_step(page_par(ui.page) + (int)k, (int)k, e);
+                param_step(page_par(ui.page) + (int)k, (int)k, e, sp);
         }
     if (ui.audition_at && now >= ui.audition_at) {
         ui.audition_at = 0;

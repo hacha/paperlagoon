@@ -38,7 +38,7 @@ expect fig2 5
 wait 150000
 expect playing 1
 tap GLO
-turn K4 1
+turn K4 2
 wait 1000
 expect playing 1
 wait 119000

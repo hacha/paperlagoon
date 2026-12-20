@@ -44,7 +44,7 @@ expect tone00 1
 turn K1 8
 wait 30
 expect tone00 9
-turn K3 -5
+turn K3 -10
 wait 30
 expect tone02 40
 wait 400
@@ -57,7 +57,7 @@ wait 30
 expect page 1
 expect tone00 1
 expect tone02 50
-turn K4 10
+turn K4 20
 wait 30
 expect tone03 34
 tap SAVE

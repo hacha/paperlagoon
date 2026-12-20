@@ -25,12 +25,12 @@ tap LFO
 wait 1500
 shot screen-cycles.png
 tap ARP
-turn K1 25
-wait 20000
+turn K1 50
+wait 18000
 shot screen-chords.png
 tap ARP
-turn K1 25
-wait 8000
+turn K1 50
+wait 6000
 shot screen-pulse.png
 tap SEQ
 wait 1500

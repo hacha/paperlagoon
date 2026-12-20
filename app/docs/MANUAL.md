@@ -80,10 +80,10 @@ Lights, on the global page, sets how bright they all are.
 | SEQ | Goes to the memory. Hold it to hold the music still, hold it again to let go. |
 | OCT− · OCT+ | Move the register of the music, two octaves either way. While REC is held they move the keys' octave instead. |
 | REC | Hold it and the keys play, and the music waits. Let go, and what you played is taken in as the music's own, in whatever way the world holds it. |
-| SEL | Hold it and K1 to K4 are the lagoon's four knobs, on any page. On the lagoon itself, they turn in finer steps. |
+| SEL | Hold it and K1 to K4 are the lagoon's four knobs, on any page. On the lagoon itself, they move one a click, however quickly you turn them. |
 | PRESETS | Picks the kit. Ten kits, each three voices. Edits to the voices are kept per kit. |
 | ALGORITHM | Picks the world. Seven worlds. The change is a crossing. |
-| K1 to K4 | The four knobs of the page that is shown. |
+| K1 to K4 | The four knobs of the page that is shown. Each click moves a value by one. Keep turning quickly and they speed up, two a click, then four, so a quick turn crosses the whole range. The few with a short range (Transpose, Lights, a voice's Color) always move one a click. |
 | PLAY | Plays, or rests. |
 | SAVE | Keeps everything. Lit when something is not saved. |
 | Keys | Play no notes. A press offers something to the music. |

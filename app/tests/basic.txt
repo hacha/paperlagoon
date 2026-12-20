@@ -28,7 +28,7 @@ tap PLAY
 wait 30
 expect playing 1
 # K1 turned: Density changes and SAVE keeps it over a restart
-turn K1 5
+turn K1 10
 wait 30
 expect param0 55
 expect dirty 1

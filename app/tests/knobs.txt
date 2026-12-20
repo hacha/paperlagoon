@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 hacha
+# the knobs' steps: one a click, turned slowly or a few clicks quickly (a small correction lands where it is meant to);
+# turned on quickly, two a click, then four; the small ranges, SEL on the lagoon and a script's spin never speed up
+wait 600
+expect param0 45
+# slow clicks: one each
+turn K1 3
+wait 30
+expect param0 48
+# one click after a pause
+wait 1000
+turn K1 1
+wait 30
+expect param0 49
+# a short quick turn, either way: still one a click
+wait 1000
+turn K1 3 20
+wait 30
+expect param0 52
+wait 1000
+turn K1 -3 20
+wait 30
+expect param0 49
+# a long quick turn: its first three one each, then four a click (49 - 3 - 9 * 4)
+wait 1000
+turn K1 -12 10
+wait 30
+expect param0 10
+# a quicker than slow turn: its first three one each, then two (10 + 3 + 7 * 2)
+wait 1000
+turn K1 10 30
+wait 30
+expect param0 27
+# 0..100 in a quick turn of 40 clicks
+wait 1000
+turn K1 40 10
+wait 30
+expect param0 100
+# SEL on the lagoon: one a click however quick
+press SEL
+wait 30
+turn K1 -10 10
+wait 30
+release SEL
+wait 30
+expect param0 90
+# a script's spin: exact
+spin K1 -5
+wait 30
+expect param0 85
+# a small range (Transpose, -12..12): one a click however quick
+tap ENV
+wait 30
+expect page 6
+turn K4 6 10
+wait 30
+expect param15 6
+# a voice: Decay as the lagoon's knobs (50 - 3 - 9 * 4), Color one ratio a click however quick
+tap EDIT
+wait 30
+expect page 1
+expect tone02 50
+turn K3 -12 10
+wait 30
+expect tone02 11
+expect tone00 1
+turn K1 5 10
+wait 30
+expect tone00 6

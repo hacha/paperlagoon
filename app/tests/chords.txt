@@ -5,17 +5,17 @@ wait 300
 tap ARP
 wait 30
 expect page 8
-turn K1 25
-turn K4 -15
+turn K1 50
+turn K4 -30
 wait 30
 expect param31 0
 wait 4000
 expect chordgrain 1
-turn K2 30
+turn K2 60
 wait 6000
 expect param29 100
 expect chordgrain 3
-turn K2 -50
+turn K2 -100
 wait 6000
 expect chordgrain 0
 expect arpbeats >3

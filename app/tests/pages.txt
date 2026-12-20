@@ -5,10 +5,10 @@ wait 600
 tap FX
 wait 30
 expect page 4
-turn K1 4
+turn K1 8
 wait 30
 expect param4 50
-turn K4 10
+turn K4 20
 wait 30
 expect param7 40
 wait 2000
@@ -30,7 +30,7 @@ wait 30
 expect held 1
 expect page 10
 shot held.png
-turn K2 -10
+turn K2 -20
 wait 30
 expect param9 30
 press SEQ
