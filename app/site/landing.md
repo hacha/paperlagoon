@@ -14,6 +14,8 @@ This is version {{VERSION}}. You install it at your own risk, and the installer 
   need one.
 - [Install](install/) it from Chrome or Edge, with the FM-1 connected by USB.
 - The [Manual](manual/) explains the screen, the pages, the keys and offerings, the worlds and the kits.
+- The [Screen mirror](mirror/) shows the FM-1's screen and panel live on a computer, in Chrome or Edge with the FM-1
+  connected by USB. For a demo.
 - [Download {{PKG}}](firmware/{{PKG}}) to use the command-line installer: `python3 tools/fm1_install.py {{PKG}}`.
 - The [Source](https://github.com/hacha/paperlagoon) is under GPL-3.0-only. It's built on fm1-base (MPL-2.0) and
   felucca-bsp, which come from Felucca by Leo Kuroshita, Hügelton Instruments. The plate and the echo come from

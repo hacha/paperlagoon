@@ -353,8 +353,9 @@ recorder.
 ## 10. The screen on a computer
 
 To show the FM-1 to others, such as in a demo, put its screen on a computer. Connect the FM-1 by USB, open the mirror
-page in Chrome or Edge (Safari can't be used) and press Connect. The browser asks once to allow MIDI, so allow it. The
-FM-1's screen and panel then show live on the computer: the buttons and keys light up as they do on the FM-1.
+page from the site's front page in Chrome or Edge (Safari can't be used) and press Connect. The browser asks once to
+allow MIDI, so allow it. The FM-1's screen and panel then show live on the computer: the buttons and keys light up as
+they do on the FM-1.
 
 The music plays as usual. The screen is sent after the music, so when the screen is very busy, the picture can lag a
 moment behind. Refresh on the page asks for the whole screen again. Save PNG saves the screen as a picture.
