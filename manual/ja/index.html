@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マニュアル · PaperLagoon</title>
+<meta name="description" content="The manual for PaperLagoon, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<!-- paperlagoon theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Copyright (C) 2026 hacha
+ * PaperLagoon's site, as its screen: black, pale type, grey for asides, the great ring's blue for what can be touched.
+ * Put last in every page's <head> by app/site/theme.py, over fm1-base's paper (whatever the system's light or dark). */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"], :root[data-theme="light"] {
+  --pl-ground: #07080a; --pl-sheet: #121417; --pl-rule: #262a2f; --pl-ink: #e6eae6; --pl-muted: #9a9ca3;
+  --pl-ring: #39b6ee; --pl-ring2: #94e2ff; --pl-ring-t: rgba(57, 182, 238, .16); --pl-on-ring: #03121a;
+  /* the manual and the front page */
+  --paper: var(--pl-ground) !important; --sheet: var(--pl-sheet) !important; --rule: var(--pl-rule) !important;
+  --ink: var(--pl-ink) !important; --muted: var(--pl-muted) !important;
+  --hot: var(--pl-ring) !important; --hot-t: var(--pl-ring-t) !important; --hot-ink: var(--pl-ring2) !important;
+  --cool: var(--pl-muted) !important; --cool-t: var(--pl-sheet) !important;
+  /* the installer */
+  --bg: var(--pl-ground) !important; --fg: var(--pl-ink) !important; --dim: var(--pl-muted) !important;
+  --accent: var(--pl-ring) !important; --on-accent: var(--pl-on-ring) !important; --focus: var(--pl-ring2) !important;
+  --bad: #ff8a73 !important;
+  /* the emulator */
+  --ground: var(--pl-ground) !important; --card: var(--pl-sheet) !important; --teal: var(--pl-ring2) !important;
+  color-scheme: dark !important;
+}
+html { background: var(--pl-ground); }
+h1, h2, h3, .site .home { font-family: "Barlow Semi Condensed", "Barlow", "Helvetica Neue", Arial, sans-serif; letter-spacing: .03em; }
+h2 { border-top-color: var(--pl-rule) !important; }
+.site, th { border-bottom-color: var(--pl-rule) !important; }
+a { color: var(--pl-ink); }
+img { max-width: 100%; height: auto; }
+/* the emulator's own colours */
+.start button { background: var(--pl-ring) !important; color: var(--pl-on-ring) !important; }
+.held .btnface, .held .keyface { stroke: var(--pl-ring) !important; }
+.latched .btnface, .latched .keyface { stroke: var(--pl-ring2) !important; }
+.hit:focus-visible { outline-color: var(--pl-ring2) !important; box-shadow: 0 0 0 6px var(--pl-ground) !important; }
+header nav a, main a { color: var(--pl-ring2); }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">本文へ</a>
+<div class="page">
+<header class="site"><a class="home" href="../../">PaperLagoon</a><nav><a href="../../emu/">エミュレーター</a><a href="../../install/">インストール</a><a href="./" aria-current="page">マニュアル</a><a href="https://github.com/hacha/paperlagoon">ソース</a><a href="../" lang="en" hreflang="en">English</a></nav></header>
+<main id="content" tabindex="-1"><h1>マニュアル</h1>
+<p>PaperLagoon は、M-VAVE FM-1 のための、自動生成の環境音楽ファームウェアです。音楽はひとりで鳴ります。あなたは弾かずに、部屋の明かりを変えるように、外から舵を取ります。FM の声がテープエコーとプレートを通り、フレーズの生成器がそれを奏で、その傾きは、横からしか触れられない見えない状態が決めます。</p>
+<div class="figs"><figure class="shot"><img src="../img/screen-lagoon.png" alt="ラグーン。ヘッダーに SHALLOWS OF MEMORY、その下にキット名 TIN HARBOR、中ほどに水面の細い線、下に Density、Bright、Space、Echo の4つのノブ" loading="lazy"><figcaption>静かなラグーン</figcaption></figure></div>
+<hr>
+<nav class="contents" aria-label="目次"><h2 id="contents">目次</h2>
+<ol><li><a href="#s1">インストール</a></li><li><a href="#s2">画面</a></li><li><a href="#s3">操作</a></li><li><a href="#s4">ページ</a></li><li><a href="#s5">鍵盤と捧げもの</a></li><li><a href="#s6">世界とキット</a></li><li><a href="#s7">縁</a></li><li><a href="#s8">保存</a></li><li><a href="#s9">USB オーディオ</a></li><li><a href="#s10">画面をコンピューターに映す</a></li><li><a href="#s11">困ったとき</a></li><li><a href="#s12">ライセンス</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>インストール</h2>
+<p>まず試すなら、エミュレーターを開いてください。同じコードがブラウザで音つきで動きます。</p>
+<p>ブラウザからインストールするには、Chrome か Edge を使います。FM-1 を USB でつなぎ、インストーラーを開いて Install を押します。ブラウザが MIDI の許可を一度だけ尋ねるので、許可してください。書き込み中はケーブルを抜かないでください。</p>
+<p>ターミナルからは、ダウンロードしたバージョンのパッケージを使って <code>python3 tools/fm1_install.py paperlagoon-VERSION.fwsc</code> を実行します。</p>
+<p>PaperLagoon が保存するのは自分の設定だけです。ほかのファームウェアが保存したもの（プロジェクト、プリセット、サンプル）は読みません。そのファームウェアに戻ったときに残っているとも限らないので、先にバックアップしてください。</p>
+<p>インストールは自己責任です。M-VAVE 純正のファームウェアに戻すには、インストーラーの最後の項目を使います。純正のものを書き戻します。</p>
+<hr>
+<h2 id="s2"><span class="num">2</span>画面</h2>
+<p>いちばん上がヘッダーです。世界の名前があります（ラグーンと声のページでは、近くにキットの名前も出ます）。世界が移っている間は、右側とノブの上の線に CROSSING と出ます（「縁」を参照）。</p>
+<p>いちばん下に4つのノブがあり、名前と値が出ます。その上に細い線（ルール）が走り、線の上に短い帯があります。いま開いているページの名前と、ページごとの小さな棒の列で、開いているものが明るく光ります。12ページのどこにいるかが分かります。SELECT を回すと順に巡り、ボタンを押すとそのページへ飛べます。</p>
+<p>その間がページそのものです。水面、エンベロープ、輪、軌道。ページの主題を絵にしたもので、音楽につれて動きます。音楽が休んでいるときは世界の名前が灰色になり、PLAY の光が鳴っているかどうかを示します。</p>
+<p>ボタンはどれも暗く光っています。開いているページのボタンは明るく、PLAY は鳴っている間、SAVE は保存していないものがあるとき、SEQ は押している間、ARP はコードかパルスが鳴っているとき、OCT は音域を動かしたときに光ります。光の強さは、全体のページの Lights で決めます。</p>
+<hr>
+<h2 id="s3"><span class="num">3</span>操作</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: 操作 (操作, 働き)"><table><thead><tr><th>操作</th><th>働き</th></tr></thead><tbody><tr><td>SELECT</td><td>12のページを順に巡ります。</td></tr><tr><td>HOME</td><td>ラグーンへ。そこで光ります。</td></tr><tr><td>EDIT</td><td>声へ。もう一度押すと次の声。押し続けると、声がキットの元の音色に戻ります。</td></tr><tr><td>FX</td><td>エフェクトへ。もう一度で AGE（かすれ）。もう一度で戻ります。</td></tr><tr><td>ENV</td><td>環境へ。世界、その主音、拍、音階。</td></tr><tr><td>LFO</td><td>周期へ。</td></tr><tr><td>GLO</td><td>全体のページへ。</td></tr><tr><td>ARP</td><td>コードへ。もう一度でパルス。もう一度で戻ります。</td></tr><tr><td>SEQ</td><td>記憶へ。押し続けると音楽を留め、もう一度押し続けると手放します。</td></tr><tr><td>OCT− · OCT+</td><td>音楽の音域を動かします。どちらへも2オクターブまで。REC を押している間は、鍵盤のオクターブを動かします。</td></tr><tr><td>REC</td><td>押している間、鍵盤が音になり、音楽は待ちます。離すと、弾いたフレーズが音楽自身のものとして取り込まれます。どう取り込まれるかは世界によります。</td></tr><tr><td>SEL</td><td>押している間、どのページでも K1〜K4 がラグーンの4つになります。ラグーンでは、速く回しても1クリック1ずつ動きます。</td></tr><tr><td>PRESETS</td><td>キットを選びます。10、それぞれ3つの声。声の手直しはキットごとに残ります。</td></tr><tr><td>ALGORITHM</td><td>世界を選びます。7つ。切り替えは渡り（crossing）になります。</td></tr><tr><td>K1〜K4</td><td>開いているページの4つのノブ。1クリックで値が1ずつ動きます。速く回し続けると1クリック2、さらに4と大きく動くので、端から端まですばやく回せます。範囲の小さいもの（Transpose、Lights、声の Color）は、いつも1クリック1ずつです。</td></tr><tr><td>PLAY</td><td>鳴らす、または休む。</td></tr><tr><td>SAVE</td><td>すべてを保存します。保存していないものがあると光ります。</td></tr><tr><td>鍵盤</td><td>音は鳴らしません。押すと、音楽に何かを捧げます。</td></tr></tbody></table></div>
+<hr>
+<h2 id="s4"><span class="num">4</span>ページ</h2>
+<p>12あります。4つのノブはいつも開いているページのもので、書いてあるとおりに素直に効きます。見えない状態は音楽の進み方を傾けますが、ノブそのものは決して動かしません。</p>
+<h3 id="s4-1">4.1 ラグーン</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-lagoon.png" alt="水面の細い線があるラグーン" loading="lazy"><figcaption>ラグーン</figcaption></figure></div>
+<p>最初のページで、帰ってくる場所です。中ほどの線が水面で、音楽の状態をゆっくり描いています。光が多いと高く、折り目があると荒れます。</p>
+<ul><li>Density: 音楽にどれだけ詰まっているか。低いと音は少なく沈黙が長く、上げるほど増えます。</li><li>Bright: 響きの明るさ。暗いほうから澄んだほうへ。</li><li>Space: 音のまわりの広がり。</li><li>Echo: テープのエコーがどれだけ戻ってくるか。</li></ul>
+<h3 id="s4-2">4.2 声</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-voice.png" alt="声のページ。CARRIER : MODULATOR 1 : 1.00、減衰するエンベロープ、輪、Color 1.00、Bright 50、Decay 50、Soft 14" loading="lazy"><figcaption>TIN HARBOR の主旋律の声</figcaption></figure></div>
+<p>キットの声ごとに1ページ、全部で3つ。主旋律、応え、低音です。EDIT で主旋律、もう一度で次へ。ページには、声の組み立て（CARRIER : MODULATOR、声を作る2つの音）、エンベロープ、声につれて開いたり閉じたりする輪が出ます。</p>
+<ul><li>Color: 声の性格。素直で丸いものから、うつろなもの、鐘のようなもの、奇妙なものへ。</li><li>Bright: 声がどれだけ輝くか。</li><li>Decay: 打たれたあと、どれだけ鳴り残るか。</li><li>Soft: 声の始まりのやわらかさ。低いと軽い一打、高いとゆっくりした膨らみ。</li></ul>
+<p>声には息のあるものがあります。音の横の空気、ざらついた揺れ、少しさまよう音程で、古びた、かすんだ感じになります。これはキットが決めていて、SLOW BREATH と HAZE ARCHIVE には少し、DUST PIPES と FOG LANTERN と CHALK GARDEN には多く入っています。AGE ページの Air で強さを変えられ、声のページにも出ます。声の手直しは、そのキットのものとして残ります。EDIT を押し続けると、声がキットの元の音色に戻ります。</p>
+<h3 id="s4-3">4.3 エフェクト</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-effects.png" alt="エフェクトのページ。TAPE と PLATE、Time、Feedback、Size、Wear" loading="lazy"><figcaption>TAPE と PLATE</figcaption></figure></div>
+<p>テープエコーとプレートです。</p>
+<ul><li>Time: テープのループの長さ。</li><li>Feedback: エコーがどれだけ続くか。</li><li>Size: プレートの部屋の大きさ。</li><li>Wear: テープの古び。音全体も少しにじませます。本物のあとから遅れてさまよう、もうひとつの写しです。</li></ul>
+<h3 id="s4-4">4.4 AGE（かすれ）</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-age.png" alt="AGE のページ。Haze、Hiss、Dropout、Air" loading="lazy"><figcaption>全体にかかるかすれ</figcaption></figure></div>
+<p>FX をもう一度押します。このページは、聞こえるものすべて、つまり声もエコーもプレートの上にかかります。</p>
+<ul><li>Haze: 薄い膜。帯域が狭まり、大きい音が丸くなります。</li><li>Hiss: 息をするような静かなノイズの床。鳴っている間だけあります。</li><li>Dropout: ときどき、古いテープのように、音が薄く暗くなります。</li><li>Air: 声の息。なしから、キットの2倍まで。50 でキットのままです。</li></ul>
+<h3 id="s4-5">4.5 環境</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-environment.png" alt="環境のページ。世界、主音、拍、音階、オクターブ、Drift、Offer、Tempo、Transpose" loading="lazy"><figcaption>環境</figcaption></figure></div>
+<p>世界、その主音、拍、音階、オクターブが出ます。部屋のありようと、音楽がどこまで動かされてよいかを決めるページです。</p>
+<ul><li>Drift: 周期と捧げもの（鍵盤から渡すもの。5. 鍵盤と捧げもの で説明します）が、音楽をどこまで揺らすか。0 なら何も揺らさず、鍵盤もさざ波を立てません。</li><li>Offer: 鍵盤の捧げもののしぶきの大きさ。</li><li>Tempo: 速さ。</li><li>Transpose: 音楽の調を上げ下げします。</li></ul>
+<h3 id="s4-6">4.6 周期</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-cycles.png" alt="周期のページ。呼吸、潮、長い周期の3つの軌道と Pace" loading="lazy"><figcaption>3つのゆっくりした周期</figcaption></figure></div>
+<p>長さの違う3つのゆっくりした周期がいつも巡っていて、音楽は二度と同じにはなりません。呼吸（いちばん短く、50〜100秒ほど）、潮（120〜230秒ほど）、長い周期（300〜600秒ほど）です。長さ自体もさまよいます。ページではそれぞれが小さな印の回る軌道として描かれ、軌道の下に、いまの長さが秒で出ます。</p>
+<ul><li>Breath、Tide、Turn（K1〜K3）: それぞれの周期が音楽をどれだけ揺らすか。</li><li>Pace: 3つが回る速さ。</li></ul>
+<h3 id="s4-7">4.7 コード</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-chords.png" alt="コードのページ。和音の上を歩く道筋と、Level、Stir、Spread、Wander" loading="lazy"><figcaption>コード</figcaption></figure></div>
+<p>ARP を押します。音楽の下の分散和音で、キットの低音の声の音色で鳴ります。歩き方は世界ごとに違い、上り下り、下りるだけ、飛び飛び、上がって途中まで落ちてまた上がる、振り子のよう、揺れる、ひと足とその影、のどれかです。</p>
+<ul><li>Level: 音量。0 なら鳴りません。</li><li>Stir: 音の粒立ち。世界の傾きによります。まばらな世界では長く響きます。</li><li>Spread: 和音の幅。光があると高くまで届き、折り目があると狭まります。</li><li>Wander: 歩き方と粒立ちが、音楽につれてどこまで動くか。0 なら世界のままです。</li></ul>
+<h3 id="s4-8">4.8 パルス</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-pulse.png" alt="パルスのページ。THUMP、CLICK、BRUSH の輪と、Level、Stir、Wander、Weight" loading="lazy"><figcaption>パルス</figcaption></figure></div>
+<p>ARP をもう一度押します。くぐもった拍で、低い響き（thump）、小さなクリック、ブラシが、世界ごとのパターンに乗ります。かすんだ脈にとどまり、踊らせるところへは行きません。低い響きは拍の上にだけ、1拍に多くて1つです。世界によっては、このうち鳴らない音もあります。</p>
+<ul><li>Level: 音量。0 なら鳴りません。</li><li>Stir: 打つ数が取られたり足されたりする量。</li><li>Wander: パターンが音楽につれて動く量。0 なら動きません。</li><li>Weight: 低い響きを、クリックとブラシに対してどれだけ重くするか。</li></ul>
+<p>コードもパルスも、音楽の沈黙を守ります。長い休みでは消え、世界によってはすっかり消えます。鳴っている音を途中で切ることもありません。</p>
+<h3 id="s4-9">4.9 記憶</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-memory.png" alt="記憶のページ。上に THE MOTIF、下に REMEMBERED、Repeat、Change、Length、Memory" loading="lazy"><figcaption>THE MOTIF と REMEMBERED</figcaption></figure></div>
+<p>音楽が抱えているもの。モチーフ、コード、行、音型など、世界が音楽を作るもとです。それが何か、つまり各ノブが何に触れるかは世界によって変わり、世界によってはページの見出しも変わります。世界ごとに何を抱えているかは</p>
+<ol><li>世界とキット で説明します。</li></ol>
+<ul><li>Repeat: 変わりうるまでに何度くり返すか。</li><li>Change: 変わるときに、どれだけ変わるか。</li><li>Length: どれだけの長さか。</li><li>Memory: 昔のものが戻ってくる頻度。</li></ul>
+<p>SEQ を押し続けると音楽を留めます。新しいものは取り込まれず、音階もそのままで、すでに動いている変化は続きます。もう一度押し続けると手放します。</p>
+<h3 id="s4-10">4.10 全体</h3>
+<div class="figs"><figure class="shot"><img src="../img/screen-global.png" alt="全体のページ。PAPERLAGOON、A4 440.0 HZ、SLEEP OFF、Tune 0、Level 70、Lights LOW、Sleep OFF" loading="lazy"><figcaption>全体</figcaption></figure></div>
+<ul><li>Tune: 全体の調律。ページには A4 の高さで出ます。</li><li>Level: すべての音量。</li><li>Lights: ボタンの光の強さ。</li><li>Sleep: 休むまでの分数。設定していないときは OFF と出ます。最後の1分は夕暮れです（「縁」を参照）。</li></ul>
+<hr>
+<h2 id="s5"><span class="num">5</span>鍵盤と捧げもの</h2>
+<p>鍵盤は音を鳴らしません。鳴るのは REC を押している間だけです。ふだんは、押すと何かを捧げ、押し続けるとさらに少しずつ捧げます。</p>
+<p>捧げものは見えない状態に入ります。状態は紙の言葉で名づけた4つの量、光（light）、滲み（bleed）、折り目（fold）、余白（margin）で、機器の画面には決して出ません。これが音楽を傾け、3つのゆっくりした周期が回し続けています。どの鍵がどれにどう触れるかは、音の高さと鍵盤の位置、それに偶然で決まります。ひとつの鍵がひとつのことをすることはありません。</p>
+<p>画面はすぐに応えます。滴が水面へ落ちていきます。</p>
+<div class="figs"><figure class="shot"><img src="../img/screen-drop.png" alt="鍵盤を押したところ。ラグーンの水面に向かって小さな滴が落ちる" loading="lazy"><figcaption>滴が落ちる</figcaption></figure></div>
+<p>約0.4秒後に、滴が水面に触れ、輪が広がります。</p>
+<div class="figs"><figure class="shot"><img src="../img/screen-rings.png" alt="水面に広がる輪" loading="lazy"><figcaption>輪</figcaption></figure></div>
+<p>その瞬間、音もすぐに揺れます。にじみ、暗くなったり澄んだりし、エコーとプレートがふくらみ、全体が少し静まったり膨らんだりします。音楽はまもなく応え、一、二秒でその揺れは引きます。そのあと、捧げものは数秒かけて染み込み、数分かけて消えていきます。変わるのは、音階、音域、休みの長さ、モチーフの長さ、応えと低音が来る頻度、昔のモチーフが折り返して戻ること、ときには捧げた音を土台にしたモチーフです。世界によっては、捧げものがそれぞれ別のはたらきもします（6. 世界とキット）。</p>
+<p>Drift が 0 なら揺れません。Offer が揺れの大きさを決めます。</p>
+<hr>
+<h2 id="s6"><span class="num">6</span>世界とキット</h2>
+<h3 id="h1">世界</h3>
+<p>ALGORITHM が世界を選びます。どれもどこにも存在しない場所で、それぞれ違うやり方で音楽を作ります。ノブにもキットにも触れません。世界と一緒に画面も、その色も変わります。音階も世界ごとに違い、暗いものから明るいものまであって、見えない状態がその中から選びます。響く部屋も世界ごとに違います。近いか遠いか、長いか短いか、暗いか明るいか。Space や Echo などのノブは、その部屋の中でいつもどおりに効きます。</p>
+<ul><li>SHALLOWS OF MEMORY（記憶の浅瀬）: モチーフが、一度に音をひとつかふたつ、通るたびに書き込まれ、やがて完成します。完成したまま何度か聞こえ、通る合間に低音が下に添い、完成している間は応えが来ます。そのあと、通るたびに音をひとつかふたつずつ記憶から薄れ、何も残らなくなります。沈黙のあと、別のモチーフが書かれます。光はそれを持ち上げ、滲みは響かせ、余白は薄れを早めて沈黙を長くし、折り目は順序を乱して書きます。捧げものは次に書き込まれ、薄れている間は音をひとつ戻します。</li><li>BEHIND THE HORIZON（水平線の裏側）: ドローン。和音が膨らんでは引き、その下に低い音があり、ときどき旋律が一音だけ来ます。</li><li>THE UNREAD LETTER（誰も読まない手紙）: 離れた点がひとつずつ。手紙の語である数個の音が、前から跳んで、不規則な間で置かれます。一行ごとに長い沈黙。余白では、書かれても鳴らないままの音があります。ときどき語がもう一度、低く、うろ覚えのように読まれます。行の最初の語の下では、低音がその語を深く鳴らすことがあります。</li><li>THE FOUNTAIN AFTER CLOSING（閉園後の噴水）: 上がって下りる音型がひとつ、やわらかい8分音符でめぐり続け、ときどき少し変わります。いちばん高いところで、応えが1オクターブ下へ、水盤の中へ落ちます。</li></ul>
+<p>![噴水。ヘッダーに THE FOUNTAIN AFTER CLOSING、その下にキット名、水面に小さな輪と上方に光の点](img/screen-fountain.png "THE FOUNTAIN AFTER CLOSING")</p>
+<ul><li>WHERE LIGHT BECOMES MOSS（光が苔になるところ）: 長さの違う4本のループが、ずれながら重なります。</li><li>THE ATTIC OF LOOSE KEYS（緩んだ鍵の屋根裏）: 5つの鍵（音の高さ）が、近く寄り合って高いところに掛かり、風の吹き寄せのたびに打たれます。吹き寄せは2〜10回、すばやく打ち、隣が隣にぶつかり（ときどき遠い鍵）、立ち上がっては消えていきます。吹き寄せの合間には数秒の静けさ。拍はありません。いくつかの吹き寄せのあとに、もっと長い凪があり、そのあと鍵がひとつ変わるか、新しい組が掛かります。強い吹き寄せには、深い音がひとつ下につくことがあります。捧げものは、その高さの鍵をひとつ掛け、その水しぶきがまもなく吹き寄せを呼びます。光は鍵を持ち上げ、滲みは響かせ、余白は屋根裏をいっそう静め、折り目は吹き寄せを荒くします。</li></ul>
+<p>![屋根裏。梁から5本の糸、その先に鍵。打たれたひとつが明るく揺れている](img/screen-attic.png "THE ATTIC OF LOOSE KEYS")</p>
+<ul><li>A STAIR AND ITS SHADOW（階段とその影）: 声が2つ、ゆっくりと。階段は中心から離れては戻る歩みで、フレーズごとに前より1音長くなり（1音、2音、3音と、いちばん長いフレーズ、3〜7音まで）、どの音も長く伸びます。音ごとに影が鳴ります。根音の和音でいちばん近い音で、下に（変わったあとは上に、折り目のときは下と上を交互に）。2つが同じ高さで鳴ることも、半音でぶつかることもありません。フレーズの合間に休みがあり、いちばん長いフレーズのあとは長い休み。そのあと階段は反対向きに回ります。根音が低く長く、歩みのたびに下にあります。捧げものは次の中心になり、光は中心を持ち上げ、滲みは音を響かせ、余白は休みを長くします。</li></ul>
+<p>![階段。歩みの音ごとの段、鳴っている段が明るく、各段のそばに点線の影](img/screen-stair.png "A STAIR AND ITS SHADOW")</p>
+<h3 id="h2">キット</h3>
+<p>PRESETS でキットを選びます。主旋律、応え、低音の3つの声の組です。TIN HARBOR、WOODEN RAIN、GLASS ORCHARD、SLOW BREATH、IRON SNOW、HAZE ARCHIVE、DUST PIPES、FOG LANTERN、CHALK GARDEN、BRASS EVENING の10。コードは、キットの低音の声の音色で鳴ります。</p>
+<hr>
+<h2 id="s7"><span class="num">7</span>縁</h2>
+<p>こういう音楽は、カチッと始まったり止まったりしてはいけません。</p>
+<h3 id="crossing">渡り（crossing）</h3>
+<p>新しい世界を選ぶと、画面はすぐに変わりますが、音楽は変わりません。いまのフレーズをその場で終えます。数秒かかります。その間、ノブの上の線とヘッダーに CROSSING と出て、世界の名前がゆっくり明滅し、ヘッダーの下を小さな航跡が流れます。画面の色は、新しい世界の色へ半分だけ寄ります。コードとパルスは消えていきます。それから一息おいて、新しい世界がまばらに開き、数秒かけて満ちていきます。</p>
+<div class="figs"><figure class="shot"><img src="../img/screen-crossing.png" alt="渡りの途中。ヘッダーに THE FOUNTAIN AFTER CLOSING と右に CROSSING、その下に航跡、水面に広い輪" loading="lazy"><figcaption>THE FOUNTAIN AFTER CLOSING への渡り</figcaption></figure></div>
+<p>渡りの最中にもう一度選ぶと行き先が変わります。元の世界に戻せば、渡りは取りやめになります。</p>
+<h3 id="h3">開く</h3>
+<p>PLAY を押すと、音楽はまばらに始まり、約25秒で満ちます。コードとパルスは数小節あとから入ります。</p>
+<h3 id="sleep">休みと、Sleep の夕暮れ</h3>
+<p>もう一度 PLAY を押すと、すぐに休みます。エコーとプレートは鳴り残ります。休んでいる間は世界の名前が灰色になり、PLAY の光が鳴っているかどうかを示します。</p>
+<p>Sleep を設定していると、最後の1分が夕暮れになります。まばらに、静かに、少し遅くなり、進むほどそうなって、やがて休みます。</p>
+<hr>
+<h2 id="s8"><span class="num">8</span>保存</h2>
+<p>SAVE を押すと、すべてを保存します。世界、キット、ノブ、ページの設定。次に FM-1 を起動したときに戻ってきます。保存していないものがあるあいだ、SAVE は光ったままです。声の手直しは、手を入れたキットのものとして残ります。</p>
+<hr>
+<h2 id="s9"><span class="num">9</span>USB オーディオ</h2>
+<p>USB ケーブルをつなぐと、FM-1 はコンピューターのオーディオ入力として現れます。どんな録音ソフトでも、そこから音楽を録音できます。</p>
+<hr>
+<h2 id="s10"><span class="num">10</span>画面をコンピューターに映す</h2>
+<p>デモなどでほかの人に見せるために、FM-1 の画面をコンピューターに映せます。FM-1 を USB でつなぎ、Chrome か Edge でサイトのトップページからミラーのページを開いて（Safari は使えません）Connect を押します。ブラウザが MIDI の許可を一度だけ尋ねるので、許可してください。すると FM-1 の画面とパネルがコンピューターにそのまま映り、ボタンや鍵盤も FM-1 と同じように光ります。</p>
+<p>音楽はいつもどおり鳴ります。画面は音楽のあとに送られるので、画面がとても忙しいときは、絵が少し遅れることがあります。ページの Refresh は、画面全体をもう一度求めます。Save PNG は、画面を画像として保存します。</p>
+<p>ソースからは、ファームウェアのフォルダーで <code>./mirror.sh</code> を実行すると、同じページが開きます。終えるにはそこで Ctrl-C を押します。</p>
+<hr>
+<h2 id="s11"><span class="num">11</span>困ったとき</h2>
+<p>音が出ないときは、全体ページの Level、PLAY が光っているか、Sleep の時間を確かめてください。休んだのかもしれません。この音楽は長い沈黙を保つので、少し待ってみてください。</p>
+<p>インストーラーが FM-1 を見つけないときは、Chrome か Edge を使い、ブラウザが尋ねたら MIDI を許可し、FM-1 の MIDI ポートを使っているほかのプログラムを閉じてください。</p>
+<p>M-VAVE 純正のファームウェアに戻すには、インストーラーの最後の項目で書き戻します。インストール後に FM-1 が起動しないときは、2回起動に失敗するとセーフモードで立ち上がり、インストーラーから届きます。</p>
+<hr>
+<h2 id="s12"><span class="num">12</span>ライセンス</h2>
+<p>PaperLagoon は GPL-3.0-only です。fm1-base（MPL-2.0）と felucca-bsp の上に作られていて、どちらも Hügelton Instruments の Leo Kuroshita による Felucca に由来します。プレートとエコーは AMB-1（MPL-2.0）から来ています。ソースは https://github.com/hacha/paperlagoon にあります。</p>
+<p>M-VAVE と FM-1 はそれぞれの所有者の商標です。PaperLagoon は M-VAVE とは関係ありません。</p>
+</main>
+</div>
+</body>
+</html>
